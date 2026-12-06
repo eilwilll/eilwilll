@@ -11,15 +11,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/eilwilll/eilwilll/main/twitter-preview.jpg?v=7" />
-  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/eilwilll/eilwilll/main/twitter-preview.jpg?v=7" />
+  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://eilwilll.github.io/" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/eilwilll/eilwilll/main/twitter-preview.jpg?v=7" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -137,12 +139,12 @@
       animation: pulseRed 2s infinite;
     }
 
-    @keyframes pulseBurgundy {
-      0%, 100% { box-shadow: 0 0 15px 2px rgba(159, 18, 57, 0.35); }
-      50% { box-shadow: 0 0 30px 8px rgba(159, 18, 57, 0.65); }
+    @keyframes pulseWhite {
+      0%, 100% { box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.25); }
+      50% { box-shadow: 0 0 28px 6px rgba(255, 255, 255, 0.45); }
     }
-    .pulse-burgundy {
-      animation: pulseBurgundy 2.5s infinite;
+    .pulse-white {
+      animation: pulseWhite 2.5s infinite;
     }
 
     /* Smooth Fade */
@@ -258,7 +260,7 @@
       <button id="playRecordingBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono-tech font-bold tracking-wider text-sm transition transform active:scale-95 pulse-red cursor-pointer">
         ▶ PLAY RECORDING
       </button>
-      <p class="text-[11px] text-neutral-500">ملاحظة: يبدأ الصوت والمؤثرات عند الضغط على الزر</p>
+      <p class="text-[11px] text-neutral-500">ملاحظة: يبدأ المقطع والمؤثرات عند الضغط على الزر</p>
     </div>
   </main>
 
@@ -290,10 +292,6 @@
   <!-- APPLICATION LOGIC -->
   <script>
     const MEDIA_CONFIG = {
-      audio: {
-        scream1: './scream-1.mp3',
-        scream2: './scream-2.mp3'
-      },
       video: {
         horrorClip: './abu-suhail-horror.mp4'
       },
@@ -322,21 +320,11 @@
         }
       }
 
-      playScream(fileUrl) {
-        try {
-          if (!fileUrl) return;
-          this.stopAll();
-          const audio = new Audio(fileUrl);
-          audio.muted = this.isMuted;
-          audio.play().catch(() => {});
-          this.currentAudio = audio;
-        } catch (e) {}
-      }
-
       toggleMute() {
         this.isMuted = !this.isMuted;
-        if (this.currentAudio) {
-          this.currentAudio.muted = this.isMuted;
+        const videoEl = document.getElementById('horrorInterludeVideo');
+        if (videoEl) {
+          videoEl.muted = this.isMuted;
         }
         return this.isMuted;
       }
@@ -513,10 +501,7 @@
       staticLayer.classList.remove('hidden');
       videoLayer.classList.add('hidden');
 
-      audioCtrl.playScream(MEDIA_CONFIG.audio.scream1);
-
       setTimeout(() => {
-        audioCtrl.stopAll();
         staticLayer.classList.add('hidden');
         videoLayer.classList.remove('hidden');
         videoEl.currentTime = 0;
@@ -591,7 +576,6 @@
     function verifySecretCode() {
       const val = document.getElementById('codeInput').value.trim();
       if (val === state.secretCode) {
-        audioCtrl.playScream(MEDIA_CONFIG.audio.scream2);
         renderStage5();
       } else {
         document.getElementById('codeError').classList.remove('hidden');
@@ -644,18 +628,18 @@
     }
 
     function renderStage6() {
-      updateProgress(6, 'STAGE 06 / 06 — 1,000,000', 100, 'bg-rose-800');
+      updateProgress(6, 'STAGE 06 / 06 — 1,000,000', 100, 'bg-white');
       audioCtrl.stopAll();
 
       document.getElementById('scanlineOverlay').classList.add('opacity-0');
-      document.body.style.backgroundColor = '#090507';
-      document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-rose-700';
+      document.body.style.backgroundColor = '#050505';
+      document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-white';
 
       startConfetti();
 
       mainContainer.innerHTML = `
         <div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8">
-          <div class="inline-block px-4 py-1.5 rounded-full bg-rose-950/60 border border-rose-800/60 text-white font-mono-tech text-xs font-bold tracking-widest">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-neutral-900 border border-white/40 text-white font-mono-tech text-xs font-bold tracking-widest">
             CASE CLOSED — 1,000,000 FOLLOWERS
           </div>
 
@@ -666,16 +650,16 @@
             <p class="text-white text-xs sm:text-sm font-mono-tech mt-1">KICK FOLLOWERS MILESTONE</p>
           </div>
 
-          <div class="bg-neutral-950 border border-rose-900/40 rounded-2xl overflow-hidden shadow-2xl">
+          <div class="bg-neutral-950 border border-white/20 rounded-2xl overflow-hidden shadow-2xl">
             <img src="${MEDIA_CONFIG.images.celebration}" alt="1,000,000 CELEBRATION" class="w-full aspect-video object-cover bg-black" />
           </div>
 
-          <div class="bg-neutral-950/90 border border-rose-900/40 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl">
+          <div class="bg-neutral-950 border border-white/20 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl">
             <p class="text-base sm:text-lg leading-relaxed text-white">
               أُغلق الملف، انكشفت كل الخيوط.<br/>
               خلف كيلر وفلاديمير، كان هناك صوت واحد صنع كل هذا الغموض!
             </p>
-            <div class="pt-3 border-t border-rose-900/30 space-y-1">
+            <div class="pt-3 border-t border-white/15 space-y-1">
               <p class="text-xl sm:text-2xl font-black text-white">
                 أول مليونية من ملايين قادمة
               </p>
@@ -685,7 +669,7 @@
             </div>
           </div>
 
-          <button type="button" onclick="triggerExtraCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-burgundy">
+          <button type="button" onclick="triggerExtraCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-white">
             CASE CLOSED — CELEBRATE 1,000,000
           </button>
         </div>
@@ -724,7 +708,7 @@
         y: Math.random() * canvas.height - canvas.height,
         r: Math.random() * 5 + 3,
         d: Math.random() * 2 + 1.5,
-        color: ['#ffffff', '#9f1239', '#e5e7eb', '#be123c'][Math.floor(Math.random() * 4)],
+        color: ['#ffffff', '#f3f4f6', '#e5e7eb', '#d1d5db'][Math.floor(Math.random() * 4)],
         tilt: Math.random() * 10 - 5
       }));
 
