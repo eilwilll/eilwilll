@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE MILLION CASE — PROJECT: LAST TRANSMISSION</title>
+
+  <!-- Open Graph & Twitter Card Metadata (حدّثي الرابط بعد نشر GitHub Pages) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="THE MILLION CASE — 1,000,000 | PROJECT: LAST TRANSMISSION" />
+  <meta property="og:description" content="ملف تحقيق تناظري مشفر حول قضية المليون. إرسال أخير غير موسيقي." />
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/assets/images/twitter-preview.jpg" />
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THE MILLION CASE — 1,000,000 | PROJECT: LAST TRANSMISSION" />
+  <meta name="twitter:description" content="ملف تحقيق تناظري مشفر حول قضية المليون. إرسال أخير غير موسيقي." />
+  <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/assets/images/twitter-preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #050506;
+      --bg-card: rgba(11, 13, 15, 0.92);
+      --bg-card-inner: rgba(6, 7, 9, 0.86);
+      --text-primary: #f3f5f7;
+      --text-secondary: #9aa2ad;
+      --text-muted: #6c737d;
+      --accent-red: #d9232e;
+      --accent-red-bright: #ff2e3b;
+      --accent-green: #53fc18;
+      --accent-gold: #e4b646;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #scene-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.34;
+      filter: contrast(1.22) brightness(0.72) saturate(0.62) sepia(0.18);
+      transition: background-image 0.45s ease, opacity 0.45s ease, filter 0.3s ease;
+      pointer-events: none;
+    }
+
+    #scene-backdrop.celebration-bg {
+      opacity: 0.46;
+      filter: contrast(1.14) brightness(0.92) saturate(1.02);
+    }
+
+    .vhs-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.26) 3px,
+        rgba(0, 0, 0, 0.26) 4px
+      );
+      opacity: 0.62;
+    }
+
+    body.scream-glitch #scene-backdrop,
+    body.scream-glitch .app-shell {
+      animation: screamJitter 0.12s infinite;
+    }
+
+    @keyframes screamJitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-6px, 2px); }
+      50% { transform: translate(6px, -3px); }
+      75% { transform: translate(-4px, -2px); }
+      100% { transform: translate(3px, 2px); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 68px;
+    }
+
+    .top-hud {
+      margin-bottom: 18px;
+    }
+
+    .hud-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hud-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audio-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #14161a;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .audio-icon-btn.muted {
+      border-color: rgba(255, 75, 58, 0.6);
+      color: #ff8a80;
+    }
+
+    .evidence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #15171b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .evidence-count {
+      background: var(--accent-red);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .case-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red-bright);
+      box-shadow: 0 0 8px var(--accent-red-bright);
+    }
+
+    .hud-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #1d2026;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.6%;
+      background: var(--accent-red);
+      transition: width 0.35s ease;
+    }
+
+    .quick-stages {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .quick-stage-btn {
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 22, 27, 0.9);
+      color: var(--text-secondary);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .quick-stage-btn.active {
+      background: rgba(217, 35, 46, 0.25);
+      border-color: var(--accent-red-bright);
+      color: #ffffff;
+    }
+
+    .stage-header {
+      text-align: center;
+      margin: 20px 0 18px;
+    }
+
+    .incoming-badge {
+      display: inline-block;
+      background: rgba(120, 16, 24, 0.36);
+      border: 1px solid rgba(255, 68, 79, 0.35);
+      color: #ff6b73;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .stage-headline {
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .stage-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .scream-alert {
+      display: none;
+      margin-bottom: 16px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(150, 18, 26, 0.38);
+      border: 1px solid rgba(255, 68, 79, 0.7);
+      color: #ffd4d7;
+      font-size: 0.88rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .scream-alert.active {
+      display: block;
+    }
+
+    .file-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    .file-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .status-received {
+      color: var(--accent-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .meta-key {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    .meta-val {
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 0.86rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .file-pill-code {
+      background: #181a1f;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #e6eaef;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      direction: ltr;
+    }
+
+    .status-deceased {
+      color: #ff4d58;
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .case-dossier-panel {
+      background: var(--bg-card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+    }
+
+    .dossier-header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 0.74rem;
+      color: #c7b27c;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+    }
+
+    .stage-note-box {
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: #e4e8ed;
+    }
+
+    .counter-panel {
+      display: none;
+      text-align: center;
+      background: #111317;
+      border: 1px solid rgba(228, 182, 70, 0.45);
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+
+    .counter-panel.active {
+      display: block;
+    }
+
+    .counter-kicker {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .counter-number {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1.2;
+    }
+
+    .counter-caption {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .play-action-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #e02430 0%, #b81520 100%);
+      color: #ffffff;
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(217, 35, 46, 0.36);
+      touch-action: manipulation;
+    }
+
+    .play-hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .step-btn {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #14161b;
+      color: var(--text-primary);
+      font-family: 'Cairo', monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .step-btn.next-step {
+      background: #1f232c;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .step-btn.is-disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .nav-status-line {
+      margin-top: 8px;
+      text-align: center;
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* طبقة الفجأة على حجم الصفحة: وشوسة تغطي الشاشة كاملة ثم مقطع رعب أبو سويحل ثم عودة تلقائية للرابط */
+    .jumpscare-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #020203;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .jumpscare-overlay.active {
+      display: flex;
+    }
+
+    .static-interlude {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background:
+        repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.18) 0, rgba(0, 0, 0, 0.86) 3px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0 2px, rgba(0, 0, 0, 0.65) 2px 5px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      animation: staticFlicker 0.08s infinite;
+    }
+
+    .static-interlude.active {
+      display: flex;
+    }
+
+    @keyframes staticFlicker {
+      0% { opacity: 0.85; transform: scale(1.02) translateX(-4px); }
+      50% { opacity: 1; transform: scale(0.99) translateX(4px); }
+      100% { opacity: 0.9; transform: scale(1.01) translateY(-3px); }
+    }
+
+    .static-label {
+      font-family: 'Share Tech Mono', 'Cairo', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff4d58;
+      background: rgba(0, 0, 0, 0.76);
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    .jumpscare-video-wrap {
+      display: none;
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jumpscare-video-wrap.active {
+      display: flex;
+    }
+
+    .jumpscare-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+    }
+
+    .jumpscare-top-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .jumpscare-caption {
+      font-size: 0.84rem;
+      color: #ffd4d7;
+      font-weight: 700;
+      background: rgba(10, 12, 16, 0.78);
+      border: 1px solid rgba(255, 68, 79, 0.45);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .skip-jumpscare-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(20, 22, 28, 0.86);
+      color: #ffffff;
+      font-family: 'Cairo', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .fixed-signature {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      font-family: 'Cairo', 'Share Tech Mono', sans-serif;
+      font-weight: 300;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: rgba(243, 245, 247, 0.72);
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+    }
+  </style>
+</head>
+<body>
+  <div id="scene-backdrop" aria-hidden="true"></div>
+  <div class="vhs-scanlines" aria-hidden="true"></div>
+
+  <audio id="audio-scream-1" preload="auto"></audio>
+  <audio id="audio-scream-2" preload="auto"></audio>
+
+  <!-- طبقة الفجأة: وشوسة كاملة الشاشة ثم فيديو رعب أبو سويحل ثم العودة التلقائية للرابط -->
+  <div id="jumpscare-overlay" class="jumpscare-overlay" role="dialog" aria-label="فجأة أبو سويحل">
+    <div id="static-interlude" class="static-interlude">
+      <div class="static-label">SIGNAL BREAK // STATIC</div>
+    </div>
+
+    <div id="jumpscare-video-wrap" class="jumpscare-video-wrap">
+      <div class="jumpscare-top-bar">
+        <span id="jumpscare-caption" class="jumpscare-caption">فجأة! مقطع رعب أبو سويحل — يكمل بعدها التحقيق</span>
+        <button type="button" class="skip-jumpscare-btn" onclick="window.closeAbuSuhailJumpscare && window.closeAbuSuhailJumpscare()">متابعة التجربة</button>
+      </div>
+      <video id="jumpscare-video" class="jumpscare-video" playsinline></video>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <header class="top-hud">
+      <div class="hud-row-1">
+        <div class="hud-left-group">
+          <button id="btn-mute" class="audio-icon-btn" type="button" onclick="window.toggleMillionMute && window.toggleMillionMute()" title="كتم / تشغيل المؤثرات الصوتية" aria-label="كتم أو تشغيل المؤثرات الصوتية">🔊</button>
+          <div class="evidence-pill">
+            <span>الأدلة</span>
+            <span id="evidence-count" class="evidence-count">0</span>
+          </div>
+        </div>
+
+        <div class="case-brand">
+          <span class="live-dot"></span>
+          <span>THE MILLION CASE</span>
+        </div>
+      </div>
+
+      <div class="hud-row-2">
+        <span id="progress-percent">16%</span>
+        <span id="stage-counter-label">STAGE 01 / 06 - SIGNAL</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="quick-stages" class="quick-stages" aria-label="اختيار المرحلة مباشرة">
+        <button type="button" class="quick-stage-btn active" onclick="window.jumpMillionStage && window.jumpMillionStage(0)">01</button>
+        <button type="button" class="quick-stage-btn" onclick="window.jumpMillionStage && window.jumpMillionStage(1)">02</button>
+        <button type="button" class="quick-stage-btn" onclick="window.jumpMillionStage && window.jumpMillionStage(2)">03</button>
+        <button type="button" class="quick-stage-btn" onclick="window.jumpMillionStage && window.jumpMillionStage(3)">04</button>
+        <button type="button" class="quick-stage-btn" onclick="window.jumpMillionStage && window.jumpMillionStage(4)">05</button>
+        <button type="button" class="quick-stage-btn" onclick="window.jumpMillionStage && window.jumpMillionStage(5)">06</button>
+      </div>
+    </header>
+
+    <section class="stage-header">
+      <div id="incoming-badge" class="incoming-badge">...INCOMING TRANSMISSION</div>
+      <h1 id="stage-headline" class="stage-headline">UNKNOWN SOURCE</h1>
+      <p id="stage-subtitle" class="stage-subtitle">تم رصد إشارة غامضة من مصدر غير معروف</p>
+    </section>
+
+    <div id="scream-alert" class="scream-alert" role="alert"></div>
+
+    <main class="file-card" id="file-card">
+      <div class="file-card-top">
+        <span id="card-left-tag">ARCHIVED</span>
+        <span class="status-received">
+          <span class="status-dot-green"></span>
+          <span id="card-right-status">NEW FILE RECEIVED</span>
+        </span>
+      </div>
+
+      <div id="meta-grid" class="meta-grid"></div>
+
+      <div class="case-dossier-panel">
+        <div class="dossier-header-line">
+          <span id="dossier-archive-code">CASE ARCHIVE // OLD FILE</span>
+          <span id="dossier-stamp">VHS LOG</span>
+        </div>
+        <div id="stage-note-box" class="stage-note-box"></div>
+      </div>
+
+      <div id="counter-panel" class="counter-panel">
+        <div class="counter-kicker">KICK MILESTONE // 1,000,000</div>
+        <div id="counter-number" class="counter-number">0</div>
+        <div class="counter-caption">THE MILLION CASE — احتفال المليون بدون موسيقى</div>
+      </div>
+
+      <button id="btn-play-action" class="play-action-btn" type="button" onclick="window.runMillionAction && window.runMillionAction()">PLAY RECORDING ▶</button>
+      <p id="play-hint" class="play-hint">ملاحظة: يبدأ الصوت والمؤثرات غير الموسيقية عند الضغط على الزر</p>
+    </main>
+
+    <nav class="nav-bar" aria-label="التنقل بين المراحل">
+      <button id="btn-prev" class="step-btn is-disabled" type="button" onclick="window.prevMillionStage && window.prevMillionStage()">السابق</button>
+      <button id="btn-next" class="step-btn next-step" type="button" onclick="window.nextMillionStage && window.nextMillionStage()">التالي</button>
+    </nav>
+    <p id="nav-status-line" class="nav-status-line">المرحلة الحالية: 1 / 6 (16%)</p>
+  </div>
+
+  <footer class="fixed-signature">Made by إيلين</footer>
+
+  <script>
+    (function () {
+      var MEDIA_CONFIG = {
+        images: {
+          investigationRoom: "assets/images/investigation-room.jpg",
+          vladimirOffice: "assets/images/vladimir-office.jpg",
+          killerTape: "assets/images/killer-tape.jpg",
+          celebration: "assets/images/celebration.jpg",
+          twitterPreview: "assets/images/twitter-preview.jpg"
+        },
+        audio: {
+          scream1: "assets/audio/scream-1.mp3",
+          scream2: "assets/audio/scream-2.mp3"
+        },
+        horrorVideo: "assets/video/abu-suhail-horror.mp4",
+        staticDurationMs: 750,
+        targetMillion: 1000000
+      };
+
+      var STAGES = [
+        {
+          index: 0,
+          percent: "16%",
+          width: "16.6%",
+          stageLabel: "STAGE 01 / 06 - SIGNAL",
+          badge: "...INCOMING TRANSMISSION",
+          headline: "UNKNOWN SOURCE",
+          subtitle: "تم رصد إشارة غامضة من مصدر غير معروف",
+          cardLeft: "ARCHIVED",
+          cardRight: "NEW FILE RECEIVED",
+          archiveCode: "OLD CASE FILE #01 // INTERROGATION ROOM",
+          stamp: "VHS-1998 LOG",
+          image: MEDIA_CONFIG.images.investigationRoom,
+          isCelebration: false,
+          rows: [
+            { key: "المرسل:", val: "KILLER", type: "text" },
+            { key: "اسم الملف:", val: "KILLER_OLD_RECORDING.mp3", type: "code" },
+            { key: "الحالة:", val: "DECEASED (متوفى)", type: "deceased" }
+          ],
+          note: "ملف قديم في غرفة التحقيق المظلمة: آثار قضايا سابقة وخيوط أرشيفية تفتح ملف كيلر — الشخصية القديمة المتوفاة في الرول بلاي بعد إعدامه على يد عبدالصمد القرشي — ضمن قضية المليون.",
+          actionLabel: "PLAY RECORDING ▶",
+          actionHint: "ملاحظة: يبدأ الصوت والمؤثرات غير الموسيقية عند الضغط على الزر",
+          actionType: "inspect"
+        },
+        {
+          index: 1,
+          percent: "33%",
+          width: "33.3%",
+          stageLabel: "STAGE 02 / 06 - KILLER TAPE",
+          badge: "CORRUPTED ARCHIVE TAPE",
+          headline: "BURNED FACE TAPE",
+          subtitle: "لقطة أرشيفية لكيلر بوجه محروق بدون لحية داخل الممر",
+          cardLeft: "VHS // CAM 03",
+          cardRight: "EVIDENCE LOGGED",
+          archiveCode: "OLD TAPE #02 // CORRIDOR SURVEILLANCE",
+          stamp: "BURNED FACE",
+          image: MEDIA_CONFIG.images.killerTape,
+          isCelebration: false,
+          rows: [
+            { key: "المصدر:", val: "KILLER_HALLWAY_CAM03", type: "code" },
+            { key: "الوصف:", val: "وجه محروق بدون لحية", type: "text" },
+            { key: "الحالة:", val: "DECEASED (متوفى)", type: "deceased" }
+          ],
+          note: "شريط قديم متآكل من الممر: وجه محروق بدون لحية في سجل أرشيفي يذكّر بنهاية كيلر في الرول بلاي بعد إعدامه على يد عبدالصمد القرشي وبقاء أثره في الأوراق القديمة.",
+          actionLabel: "DECRYPT TAPE ▶",
+          actionHint: "اضغط لفحص الشريط وتسجيل الدليل في ملف القضية",
+          actionType: "inspect"
+        },
+        {
+          index: 2,
+          percent: "50%",
+          width: "50%",
+          stageLabel: "STAGE 03 / 06 - SWAT COMMAND",
+          badge: "TACTICAL OVERRIDE",
+          headline: "VLADIMIR OPERATIONS",
+          subtitle: "غرفة عمليات فلاديمير — قائد وحدة SWAT على الخط",
+          cardLeft: "SWAT UNIT",
+          cardRight: "SIGNAL ACTIVE",
+          archiveCode: "COMMAND FILE #03 // SWAT OPERATIONS",
+          stamp: "LINE ACTIVE",
+          image: MEDIA_CONFIG.images.vladimirOffice,
+          isCelebration: false,
+          rows: [
+            { key: "القائد:", val: "VLADIMIR (قائد وحدة SWAT)", type: "text" },
+            { key: "القناة:", val: "SWAT_CMD_FEED_02", type: "code" },
+            { key: "الحالة:", val: "ACTIVE MONITORING", type: "text" }
+          ],
+          note: "سجل غرفة عمليات فلاديمير: تقارير وتحركات قديمة تحت مراقبة قائد وحدة SWAT، وفجأة يضرب صراخ أبو سويحل الخط بلا أي موسيقى.",
+          actionLabel: "TRIGGER LINE CHECK ▶",
+          actionHint: "اضغط لاختبار الخط وتشغيل المفاجأة الصوتية",
+          actionType: "scream1",
+          screamText: "مفاجأة! صراخ أبو سويحل يضرب الخط فجأة وسط غرفة العمليات!"
+        },
+        {
+          index: 3,
+          percent: "67%",
+          width: "66.6%",
+          stageLabel: "STAGE 04 / 06 - SIGNAL LEAK",
+          badge: "UNEXPECTED BREACH",
+          headline: "MID-CASE LEAK",
+          subtitle: "تسريب مفاجئ في منتصف التحقيق (وشوسة + مقطع رعب أبو سويحل)",
+          cardLeft: "INTERROGATION",
+          cardRight: "BREACH DETECTED",
+          archiveCode: "LEAK FILE #04 // ABU SUHAIL HORROR",
+          stamp: "HORROR BREACH",
+          image: MEDIA_CONFIG.images.investigationRoom,
+          isCelebration: false,
+          rows: [
+            { key: "المصدر:", val: "abu-suhail-horror.mp4", type: "code" },
+            { key: "الفجأة:", val: "وشوسة ثم مقطع رعب أبو سويحل", type: "text" },
+            { key: "الموسيقى:", val: "NONE (بدون موسيقى)", type: "text" }
+          ],
+          note: "فجأة تقطع الوشوسة كامل الشاشة ويظهر مقطع رعب أبو سويحل بصوته ليكمل بعدها ملف التحقيق بشكل طبيعي.",
+          actionLabel: "OPEN HORROR LEAK ▶",
+          actionHint: "اضغط لتشغيل الوشوسة وفيديو رعب أبو سويحل ثم العودة للرابط",
+          actionType: "horrorVideo",
+          screamText: "فجأة! وشوسة ومقطع رعب أبو سويحل في منتصف التحقيق!"
+        },
+        {
+          index: 4,
+          percent: "83%",
+          width: "83.3%",
+          stageLabel: "STAGE 05 / 06 - DECRYPTION",
+          badge: "FINAL SEQUENCE",
+          headline: "THE MILLION CIPHER",
+          subtitle: "اقتراب كشف شفرة المليون قبل التحول النهائي",
+          cardLeft: "CASE FILE",
+          cardRight: "READY FOR RELEASE",
+          archiveCode: "CASE DOSSIER #05 // FINAL DECRYPT",
+          stamp: "1,000,000 KEY",
+          image: MEDIA_CONFIG.images.vladimirOffice,
+          isCelebration: false,
+          rows: [
+            { key: "الهدف:", val: "1,000,000", type: "code" },
+            { key: "المنصة:", val: "KICK", type: "text" },
+            { key: "الحالة:", val: "UNLOCKED", type: "text" }
+          ],
+          note: "كل القضايا والملفات القديمة تتقاطع عند شفرة المليون تمهيدًا لظهور العداد والاحتفال في المرحلة السادسة.",
+          actionLabel: "PREPARE MILESTONE ▶",
+          actionHint: "اضغط لتجهيز عداد المليون للمرحلة السادسة",
+          actionType: "inspect"
+        },
+        {
+          index: 5,
+          percent: "100%",
+          width: "100%",
+          stageLabel: "STAGE 06 / 06 - CELEBRATION",
+          badge: "KICK // 1,000,000",
+          headline: "1,000,000 REACHED",
+          subtitle: "احتفال المليون بفايب الخربة والـ VHS وشعار Kick بدون موسيقى",
+          cardLeft: "KICK CELEBRATION",
+          cardRight: "1,000,000 VERIFIED",
+          archiveCode: "FINAL FILE #06 // MILLION MILESTONE",
+          stamp: "KICK 1M",
+          image: MEDIA_CONFIG.images.celebration,
+          isCelebration: true,
+          rows: [
+            { key: "الرقم النهائي:", val: "1,000,000", type: "code" },
+            { key: "المنصة:", val: "KICK", type: "text" },
+            { key: "التوقيع:", val: "Made by إيلين", type: "text" }
+          ],
+          note: "مبروك المليون! العداد التفاعلي يصعد إلى 1,000,000 فوق أجواء الخربة والـ VHS وشعار Kick بدون أي موسيقى.",
+          actionLabel: "REPLAY MILLION COUNTER ▶",
+          actionHint: "اضغط لإعادة تشغيل عداد المليون",
+          actionType: "counter",
+          showCounter: true
+        }
+      ];
+
+      var muted = false;
+      var currentIndex = 0;
+      var evidenceCount = 0;
+      var inspected = {};
+      var counterTimer = null;
+      var staticTimeout = null;
+
+      var audio1 = document.getElementById("audio-scream-1");
+      var audio2 = document.getElementById("audio-scream-2");
+      if (audio1) audio1.src = MEDIA_CONFIG.audio.scream1;
+      if (audio2) audio2.src = MEDIA_CONFIG.audio.scream2;
+
+      var overlayEl = document.getElementById("jumpscare-overlay");
+      var staticEl = document.getElementById("static-interlude");
+      var videoWrapEl = document.getElementById("jumpscare-video-wrap");
+      var videoEl = document.getElementById("jumpscare-video");
+      if (videoEl) {
+        videoEl.src = MEDIA_CONFIG.horrorVideo;
+        videoEl.addEventListener("ended", function () {
+          window.closeAbuSuhailJumpscare();
+        });
+      }
+
+      window.closeAbuSuhailJumpscare = function () {
+        if (staticTimeout) {
+          clearTimeout(staticTimeout);
+          staticTimeout = null;
+        }
+        if (videoEl) {
+          try {
+            videoEl.pause();
+            videoEl.currentTime = 0;
+          } catch (e) {}
+        }
+        if (staticEl) staticEl.classList.remove("active");
+        if (videoWrapEl) videoWrapEl.classList.remove("active");
+        if (overlayEl) overlayEl.classList.remove("active");
+      };
+
+      function triggerHorrorVideoJumpscare() {
+        window.closeAbuSuhailJumpscare();
+        if (!overlayEl || !staticEl || !videoWrapEl || !videoEl) return;
+
+        overlayEl.classList.add("active");
+        staticEl.classList.add("active");
+
+        staticTimeout = setTimeout(function () {
+          staticEl.classList.remove("active");
+          videoWrapEl.classList.add("active");
+          videoEl.muted = muted;
+          videoEl.src = MEDIA_CONFIG.horrorVideo;
+          try {
+            videoEl.currentTime = 0;
+            var vRes = videoEl.play();
+            if (vRes && vRes.catch) vRes.catch(function () {});
+          } catch (e) {}
+        }, MEDIA_CONFIG.staticDurationMs);
+      }
+
+      function updateQuickButtons() {
+        var btns = document.querySelectorAll(".quick-stage-btn");
+        for (var i = 0; i < btns.length; i++) {
+          if (i === currentIndex) {
+            btns[i].classList.add("active");
+          } else {
+            btns[i].classList.remove("active");
+          }
+        }
+      }
+
+      function renderMeta(rows) {
+        var grid = document.getElementById("meta-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var rowEl = document.createElement("div");
+          rowEl.className = "meta-row";
+
+          var kEl = document.createElement("span");
+          kEl.className = "meta-key";
+          kEl.textContent = r.key;
+
+          var vEl = document.createElement("span");
+          if (r.type === "code") {
+            vEl.className = "file-pill-code";
+          } else if (r.type === "deceased") {
+            vEl.className = "status-deceased";
+          } else {
+            vEl.className = "meta-val";
+          }
+          vEl.textContent = r.val;
+
+          rowEl.appendChild(kEl);
+          rowEl.appendChild(vEl);
+          grid.appendChild(rowEl);
+        }
+      }
+
+      function runCounter() {
+        if (counterTimer) {
+          clearInterval(counterTimer);
+          counterTimer = null;
+        }
+        var numEl = document.getElementById("counter-number");
+        if (!numEl) return;
+        var current = 860000;
+        var target = MEDIA_CONFIG.targetMillion;
+        numEl.textContent = current.toLocaleString("en-US");
+
+        counterTimer = setInterval(function () {
+          current += 14000;
+          if (current >= target) {
+            current = target;
+            numEl.textContent = current.toLocaleString("en-US");
+            clearInterval(counterTimer);
+            counterTimer = null;
+          } else {
+            numEl.textContent = current.toLocaleString("en-US");
+          }
+        }, 45);
+      }
+
+      function triggerScream(which, text) {
+        var alertEl = document.getElementById("scream-alert");
+        if (alertEl) {
+          alertEl.textContent = text || "مفاجأة! صراخ أبو سويحل على الخط!";
+          alertEl.classList.add("active");
+        }
+        document.body.classList.add("scream-glitch");
+        setTimeout(function () {
+          document.body.classList.remove("scream-glitch");
+        }, 900);
+
+        if (!muted) {
+          var targetAudio = which === "scream1" ? audio1 : audio2;
+          if (targetAudio) {
+            try {
+              targetAudio.currentTime = 0;
+              var playRes = targetAudio.play();
+              if (playRes && playRes.catch) {
+                playRes.catch(function () {});
+              }
+            } catch (e) {}
+          }
+        }
+      }
+
+      function renderStage(index) {
+        if (index < 0 || index >= STAGES.length) return;
+        currentIndex = index;
+        var st = STAGES[currentIndex];
+
+        var bg = document.getElementById("scene-backdrop");
+        if (bg) {
+          bg.style.backgroundImage = "url('" + st.image + "')";
+          if (st.isCelebration) {
+            bg.classList.add("celebration-bg");
+          } else {
+            bg.classList.remove("celebration-bg");
+          }
+        }
+
+        var pct = document.getElementById("progress-percent");
+        var lbl = document.getElementById("stage-counter-label");
+        var fill = document.getElementById("progress-fill");
+        var badge = document.getElementById("incoming-badge");
+        var headline = document.getElementById("stage-headline");
+        var subtitle = document.getElementById("stage-subtitle");
+        var cLeft = document.getElementById("card-left-tag");
+        var cRight = document.getElementById("card-right-status");
+        var arch = document.getElementById("dossier-archive-code");
+        var stamp = document.getElementById("dossier-stamp");
+        var note = document.getElementById("stage-note-box");
+        var actionBtn = document.getElementById("btn-play-action");
+        var hint = document.getElementById("play-hint");
+        var alertBox = document.getElementById("scream-alert");
+        var counterBox = document.getElementById("counter-panel");
+        var prevBtn = document.getElementById("btn-prev");
+        var nextBtn = document.getElementById("btn-next");
+        var navLine = document.getElementById("nav-status-line");
+
+        if (pct) pct.textContent = st.percent;
+        if (lbl) lbl.textContent = st.stageLabel;
+        if (fill) fill.style.width = st.width;
+        if (badge) badge.textContent = st.badge;
+        if (headline) headline.textContent = st.headline;
+        if (subtitle) subtitle.textContent = st.subtitle;
+        if (cLeft) cLeft.textContent = st.cardLeft;
+        if (cRight) cRight.textContent = st.cardRight;
+        if (arch) arch.textContent = st.archiveCode;
+        if (stamp) stamp.textContent = st.stamp;
+        if (note) note.textContent = st.note;
+        if (actionBtn) actionBtn.textContent = st.actionLabel;
+        if (hint) hint.textContent = st.actionHint;
+
+        if (alertBox) {
+          alertBox.classList.remove("active");
+          alertBox.textContent = "";
+        }
+
+        renderMeta(st.rows);
+
+        if (st.showCounter) {
+          if (counterBox) counterBox.classList.add("active");
+          runCounter();
+        } else {
+          if (counterBox) counterBox.classList.remove("active");
+          if (counterTimer) {
+            clearInterval(counterTimer);
+            counterTimer = null;
+          }
+        }
+
+        if (prevBtn) {
+          if (currentIndex === 0) prevBtn.classList.add("is-disabled");
+          else prevBtn.classList.remove("is-disabled");
+        }
+        if (nextBtn) {
+          if (currentIndex === STAGES.length - 1) nextBtn.classList.add("is-disabled");
+          else nextBtn.classList.remove("is-disabled");
+        }
+        if (navLine) {
+          navLine.textContent = "المرحلة الحالية: " + (currentIndex + 1) + " / " + STAGES.length + " (" + st.percent + ")";
+        }
+
+        updateQuickButtons();
+      }
+
+      window.nextMillionStage = function () {
+        if (currentIndex < STAGES.length - 1) {
+          renderStage(currentIndex + 1);
+        }
+      };
+
+      window.prevMillionStage = function () {
+        if (currentIndex > 0) {
+          renderStage(currentIndex - 1);
+        }
+      };
+
+      window.jumpMillionStage = function (idx) {
+        renderStage(idx);
+      };
+
+      window.runMillionAction = function () {
+        var st = STAGES[currentIndex];
+        if (!inspected[currentIndex]) {
+          inspected[currentIndex] = true;
+          evidenceCount += 1;
+          var evEl = document.getElementById("evidence-count");
+          if (evEl) evEl.textContent = String(evidenceCount);
+        }
+
+        if (st.actionType === "scream1") {
+          triggerScream("scream1", st.screamText);
+        } else if (st.actionType === "horrorVideo") {
+          var alertEl = document.getElementById("scream-alert");
+          if (alertEl) {
+            alertEl.textContent = st.screamText;
+            alertEl.classList.add("active");
+          }
+          triggerHorrorVideoJumpscare();
+        } else if (st.actionType === "counter") {
+          runCounter();
+        } else {
+          var hintEl = document.getElementById("play-hint");
+          if (hintEl) hintEl.textContent = "تم تسجيل الدليل في ملف التحقيق بنجاح.";
+        }
+      };
+
+      window.toggleMillionMute = function () {
+        muted = !muted;
+        if (audio1) audio1.muted = muted;
+        if (audio2) audio2.muted = muted;
+        if (videoEl) videoEl.muted = muted;
+        var mBtn = document.getElementById("btn-mute");
+        if (mBtn) {
+          mBtn.textContent = muted ? "🔇" : "🔊";
+          if (muted) mBtn.classList.add("muted");
+          else mBtn.classList.remove("muted");
+        }
+      };
+
+      var touchStartX = 0;
+      var cardEl = document.getElementById("file-card");
+      if (cardEl) {
+        cardEl.addEventListener("touchstart", function (ev) {
+          if (ev.touches && ev.touches.length > 0) {
+            touchStartX = ev.touches[0].clientX;
+          }
+        }, { passive: true });
+
+        cardEl.addEventListener("touchend", function (ev) {
+          if (ev.changedTouches && ev.changedTouches.length > 0) {
+            var diffX = ev.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(diffX) > 55) {
+              if (diffX < 0) window.nextMillionStage();
+              else window.prevMillionStage();
+            }
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowLeft") window.nextMillionStage();
+        else if (ev.key === "ArrowRight") window.prevMillionStage();
+      });
+
+      renderStage(0);
+    })();
+  </script>
+</body>
+</html>
