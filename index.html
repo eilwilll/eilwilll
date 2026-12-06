@@ -191,12 +191,12 @@
 
       <!-- Controls: Evidence Drawer & Audio Toggle -->
       <div class="flex items-center gap-2">
-        <button id="evidenceBtn" onclick="toggleEvidenceDrawer()" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-semibold text-neutral-200 transition active:scale-95">
+        <button id="evidenceBtn" type="button" onclick="toggleEvidenceDrawer()" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-semibold text-neutral-200 transition active:scale-95">
           <span>الأدلة</span>
           <span class="font-mono-tech text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-full" id="clueCountBadge">0</span>
         </button>
 
-        <button id="muteBtn" onclick="toggleMute()" class="flex items-center justify-center w-9 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition active:scale-95" title="كتم / تشغيل الصوت">
+        <button id="muteBtn" type="button" onclick="toggleMute()" class="flex items-center justify-center w-9 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition active:scale-95" title="كتم / تشغيل الصوت">
           <span id="muteIcon" class="text-sm">🔊</span>
         </button>
       </div>
@@ -250,7 +250,7 @@
         </div>
       </div>
 
-      <button id="playRecordingBtn" type="button" onclick="startExperience()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono-tech font-bold tracking-wider text-sm transition transform active:scale-95 pulse-red">
+      <button id="playRecordingBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono-tech font-bold tracking-wider text-sm transition transform active:scale-95 pulse-red cursor-pointer">
         ▶ PLAY RECORDING
       </button>
       <p class="text-[11px] text-neutral-500">ملاحظة: يبدأ الصوت والمؤثرات عند الضغط على الزر</p>
@@ -266,7 +266,7 @@
           <h3 class="font-bold text-base text-white">ملف الأدلة المكتشفة</h3>
           <p class="font-mono-tech text-[11px] text-neutral-400">EVIDENCE_LOG // CLASSIFIED</p>
         </div>
-        <button onclick="toggleEvidenceDrawer()" class="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white">✕</button>
+        <button type="button" onclick="toggleEvidenceDrawer()" class="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white">✕</button>
       </div>
       <div id="evidenceList" class="flex-1 overflow-y-auto space-y-3 text-sm">
         <p class="text-neutral-500 text-center py-8 text-xs">لم يتم تسجيل أدلة بعد. ابدأ التحقيق.</p>
@@ -278,7 +278,7 @@
   <footer id="pageFooter" class="fixed bottom-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-t border-neutral-900/80 py-2.5 px-4 text-center">
     <div class="max-w-3xl mx-auto flex items-center justify-between text-[11px] font-mono-tech text-neutral-500">
       <span>PROJECT: LAST TRANSMISSION</span>
-      <span class="text-neutral-300 font-semibold tracking-wide">Made by <span class="text-red-500 font-bold">Eileen</span></span>
+      <span class="text-neutral-300 font-semibold tracking-wide">Made by <span class="text-red-500 font-bold">إيلين</span></span>
     </div>
   </footer>
 
@@ -395,15 +395,22 @@
       renderStage2();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function bindPlayButton() {
       const playBtn = document.getElementById('playRecordingBtn');
-      if (playBtn) {
-        playBtn.addEventListener('click', (e) => {
+      if (playBtn && !playBtn.dataset.bound) {
+        playBtn.dataset.bound = '1';
+        const go = (e) => {
           e.preventDefault();
           startExperience();
-        });
+        };
+        playBtn.addEventListener('click', go);
+        playBtn.addEventListener('pointerup', go);
       }
-    });
+    }
+
+    bindPlayButton();
+    document.addEventListener('DOMContentLoaded', bindPlayButton);
+    window.addEventListener('load', bindPlayButton);
 
     function renderStage2() {
       updateProgress(2, 'STAGE 02 / 06 — VHS ARCHIVE', 33, 'bg-red-600');
