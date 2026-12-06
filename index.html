@@ -50,7 +50,7 @@
     }
 
     .text-burgundy {
-      color: #9f1239;
+      color: #be123c;
     }
 
     /* Subtle CRT / VHS Scanlines */
@@ -136,12 +136,12 @@
       animation: pulseRed 2s infinite;
     }
 
-    @keyframes pulseGold {
+    @keyframes pulseBurgundy {
       0%, 100% { box-shadow: 0 0 15px 2px rgba(159, 18, 57, 0.35); }
-      50% { box-shadow: 0 0 30px 8px rgba(159, 18, 57, 0.6); }
+      50% { box-shadow: 0 0 30px 8px rgba(190, 18, 60, 0.65); }
     }
-    .pulse-gold {
-      animation: pulseGold 2.5s infinite;
+    .pulse-burgundy {
+      animation: pulseBurgundy 2.5s infinite;
     }
 
     /* Smooth Fade */
@@ -665,7 +665,7 @@
 
       mainContainer.innerHTML = `
         <div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8">
-          <div class="inline-block px-4 py-1.5 rounded-full bg-rose-950/50 border border-rose-800/50 text-burgundy font-mono-tech text-xs font-bold tracking-widest">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-rose-950/60 border border-rose-800/60 text-burgundy font-mono-tech text-xs font-bold tracking-widest">
             CASE CLOSED — 1,000,000 FOLLOWERS
           </div>
 
@@ -682,24 +682,20 @@
 
           <div class="bg-neutral-950/90 border border-rose-900/40 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl">
             <p class="text-base sm:text-lg leading-relaxed text-neutral-100">
-              كيلر كان صوتًا من الماضي. وفلاديمير كان فصلًا جديدًا.<br/>
-              لكن الشخص الذي جمع كل هذه الحكايات <span class="text-burgundy font-bold">أبو سويحل</span>.
-            </p>
-            <p class="text-sm sm:text-base leading-relaxed text-neutral-300">
-              من أول بث إلى مليون متابع، لم تكن الرحلة مجرد أرقام، بل لحظات وضحكات وذكريات.<br/>
-              اليوم أُغلقت القضية، لكن الحكاية مستمرة.
+              أُغلق الملف، انكشفت كل الخيوط.<br/>
+              خلف كيلر وفلاديمير، كان هناك صوت واحد صنع كل هذا الغموض!
             </p>
             <div class="pt-3 border-t border-rose-900/30 space-y-1">
-              <p class="font-mono-tech text-sm sm:text-base text-burgundy font-bold">
-                Your first million — and so well deserved!
-              </p>
               <p class="text-xl sm:text-2xl font-black text-burgundy">
-                مبروك المليون يا أبو سويحل
+                أول مليونية من ملايين قادمة
+              </p>
+              <p class="text-sm sm:text-base font-bold text-neutral-200">
+                كل التوفيق والنجاح في القادم، ومنها للأعلى دائمًا
               </p>
             </div>
           </div>
 
-          <button type="button" onclick="triggerExtraCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-gold">
+          <button type="button" onclick="triggerExtraCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-burgundy">
             CASE CLOSED — CELEBRATE 1,000,000
           </button>
         </div>
@@ -738,7 +734,7 @@
         y: Math.random() * canvas.height - canvas.height,
         r: Math.random() * 5 + 3,
         d: Math.random() * 2 + 1.5,
-        color: ['#9f1239', '#e11d48', '#ffffff', '#fda4af'][Math.floor(Math.random() * 4)],
+        color: ['#be123c', '#881337', '#ffffff', '#fda4af'][Math.floor(Math.random() * 4)],
         tilt: Math.random() * 10 - 5
       }));
 
